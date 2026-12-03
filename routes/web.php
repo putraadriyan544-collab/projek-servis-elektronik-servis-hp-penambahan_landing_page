@@ -9,10 +9,12 @@ use App\Http\Controllers\Admin\HapusStrukController;
 use App\Http\Controllers\Admin\KategoriHpController;
 use App\Http\Controllers\Admin\KeputusanAdminController;
 use App\Http\Controllers\Admin\LabelKerusakanController;
+use App\Http\Controllers\Admin\LandingFaqController;
 use App\Http\Controllers\Admin\LaporanController as AdminLaporanController;
 use App\Http\Controllers\Admin\MerkController;
 use App\Http\Controllers\Admin\MulaiPerbaikanController;
 use App\Http\Controllers\Admin\PartTambahanController as AdminPartTambahanController;
+use App\Http\Controllers\Admin\PengaturanLandingPageController;
 use App\Http\Controllers\Admin\PengaturanPembayaranController;
 use App\Http\Controllers\Admin\PengaturanPersentaseController;
 use App\Http\Controllers\Admin\PenyerahanController as AdminPenyerahanController;
@@ -126,6 +128,17 @@ Route::middleware(['auth', 'password.changed'])->group(function () {
         Route::post('/pengaturan-pembayaran/rekening', [RekeningBankController::class, 'store'])->name('pengaturan-pembayaran.rekening.store');
         Route::put('/pengaturan-pembayaran/rekening/{rekeningBank}', [RekeningBankController::class, 'update'])->name('pengaturan-pembayaran.rekening.update');
         Route::delete('/pengaturan-pembayaran/rekening/{rekeningBank}', [RekeningBankController::class, 'destroy'])->name('pengaturan-pembayaran.rekening.destroy');
+
+        Route::get('/pengaturan-landing-page', [PengaturanLandingPageController::class, 'index'])->name('pengaturan-landing.index');
+        Route::post('/pengaturan-landing-page/faq', [LandingFaqController::class, 'store'])->name('pengaturan-landing.faq.store');
+        Route::put('/pengaturan-landing-page/faq/{landingFaq}', [LandingFaqController::class, 'update'])->name('pengaturan-landing.faq.update');
+        Route::delete('/pengaturan-landing-page/faq/{landingFaq}', [LandingFaqController::class, 'destroy'])->name('pengaturan-landing.faq.destroy');
+        Route::put('/pengaturan-landing-page/kontak', [PengaturanLandingPageController::class, 'upsertKontak'])->name('pengaturan-landing.kontak.upsert');
+        Route::delete('/pengaturan-landing-page/kontak', [PengaturanLandingPageController::class, 'destroyKontak'])->name('pengaturan-landing.kontak.destroy');
+        Route::put('/pengaturan-landing-page/alamat', [PengaturanLandingPageController::class, 'upsertAlamat'])->name('pengaturan-landing.alamat.upsert');
+        Route::delete('/pengaturan-landing-page/alamat', [PengaturanLandingPageController::class, 'destroyAlamat'])->name('pengaturan-landing.alamat.destroy');
+        Route::put('/pengaturan-landing-page/operasional', [PengaturanLandingPageController::class, 'upsertOperasional'])->name('pengaturan-landing.operasional.upsert');
+        Route::delete('/pengaturan-landing-page/operasional', [PengaturanLandingPageController::class, 'destroyOperasional'])->name('pengaturan-landing.operasional.destroy');
     });
 
     Route::prefix('teknisi')->name('teknisi.')->middleware('role:teknisi')->group(function () {

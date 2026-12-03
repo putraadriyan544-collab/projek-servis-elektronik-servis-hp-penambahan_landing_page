@@ -12,6 +12,7 @@
         ['label' => 'Laporan', 'icon' => 'bar_chart', 'route' => 'admin.laporan.index', 'active' => request()->routeIs('admin.laporan.*')],
         ['label' => 'Pengaturan Persentase', 'icon' => 'percent', 'route' => 'admin.pengaturan.index', 'active' => request()->routeIs('admin.pengaturan.*')],
         ['label' => 'Pengaturan Metode Pembayaran', 'icon' => 'payments', 'route' => 'admin.pengaturan-pembayaran.index', 'active' => request()->routeIs('admin.pengaturan-pembayaran.*')],
+        ['label' => 'Pengaturan Landing Page', 'icon' => 'storefront', 'route' => 'admin.pengaturan-landing.index', 'active' => request()->routeIs('admin.pengaturan-landing.*')],
     ];
 @endphp
 
