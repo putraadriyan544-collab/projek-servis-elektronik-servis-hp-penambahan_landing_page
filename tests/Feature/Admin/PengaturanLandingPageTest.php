@@ -5,6 +5,7 @@ namespace Tests\Feature\Admin;
 use App\Models\LandingFaq;
 use App\Models\PengaturanLandingPage;
 use App\Models\User;
+use Database\Seeders\LandingFaqSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -192,5 +193,14 @@ class PengaturanLandingPageTest extends TestCase
         $this->assertNull($landing->jam_buka);
         $this->assertNull($landing->hari_tutup);
         $this->assertNull($landing->jam_tutup);
+    }
+
+    public function test_landing_faq_seeder_is_idempotent(): void
+    {
+        $this->seed(LandingFaqSeeder::class);
+        $this->assertSame(6, LandingFaq::count());
+
+        $this->seed(LandingFaqSeeder::class);
+        $this->assertSame(6, LandingFaq::count());
     }
 }
