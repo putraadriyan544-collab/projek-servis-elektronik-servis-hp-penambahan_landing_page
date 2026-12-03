@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Pelanggan;
 
 use App\Enums\TahapServis;
 use App\Http\Controllers\Controller;
+use App\Models\PengaturanQris;
+use App\Models\RekeningBank;
 use App\Models\Servis;
 use App\Services\PenyerahanServisService;
 use Illuminate\Http\Request;
@@ -82,6 +84,8 @@ class ServisController extends Controller
         return view('pelanggan.servis.penyerahan', [
             'servis' => $servis,
             'ringkasan' => $this->penyerahanServisService->hitungRingkasanTagihan($servis),
+            'qris' => PengaturanQris::query()->first(),
+            'rekenings' => RekeningBank::query()->orderBy('id')->get(),
         ]);
     }
 }

@@ -13,10 +13,12 @@ use App\Http\Controllers\Admin\LaporanController as AdminLaporanController;
 use App\Http\Controllers\Admin\MerkController;
 use App\Http\Controllers\Admin\MulaiPerbaikanController;
 use App\Http\Controllers\Admin\PartTambahanController as AdminPartTambahanController;
+use App\Http\Controllers\Admin\PengaturanPembayaranController;
 use App\Http\Controllers\Admin\PengaturanPersentaseController;
 use App\Http\Controllers\Admin\PenyerahanController as AdminPenyerahanController;
 use App\Http\Controllers\Admin\PerbaikanQcController as AdminPerbaikanQcController;
 use App\Http\Controllers\Admin\PersetujuanController as AdminPersetujuanController;
+use App\Http\Controllers\Admin\RekeningBankController;
 use App\Http\Controllers\Admin\ResetPasswordPelangganController;
 use App\Http\Controllers\Admin\ServisBatalController;
 use App\Http\Controllers\Admin\ServisController as AdminServisController;
@@ -34,6 +36,7 @@ use App\Http\Controllers\Pelanggan\PartTambahanController as PelangganPartTambah
 use App\Http\Controllers\Pelanggan\PersetujuanController as PelangganPersetujuanController;
 use App\Http\Controllers\Pelanggan\ServisController as PelangganServisController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\QrisImageController;
 use App\Http\Controllers\ServisFotoAwalController;
 use App\Http\Controllers\ServisFotoDiagnosaController;
 use App\Http\Controllers\ServisFotoKerusakanController;
@@ -60,6 +63,7 @@ Route::middleware(['auth', 'password.changed'])->group(function () {
     Route::get('/servis/{servis}/foto-awal', ServisFotoAwalController::class)->name('servis.foto-awal');
     Route::get('/servis/{servis}/foto-diagnosa/{index}', ServisFotoDiagnosaController::class)->name('servis.foto-diagnosa');
     Route::get('/servis/{servis}/foto-kerusakan/{laporan}', ServisFotoKerusakanController::class)->name('servis.foto-kerusakan');
+    Route::get('/metode-pembayaran/qris', QrisImageController::class)->name('metode-pembayaran.qris');
 
     Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
         Route::get('/dashboard', AdminDashboardController::class)->name('dashboard');
@@ -115,6 +119,13 @@ Route::middleware(['auth', 'password.changed'])->group(function () {
         Route::get('/laporan', [AdminLaporanController::class, 'index'])->name('laporan.index');
         Route::get('/pengaturan-persentase', [PengaturanPersentaseController::class, 'index'])->name('pengaturan.index');
         Route::put('/pengaturan-persentase', [PengaturanPersentaseController::class, 'update'])->name('pengaturan.update');
+
+        Route::get('/pengaturan-pembayaran', [PengaturanPembayaranController::class, 'index'])->name('pengaturan-pembayaran.index');
+        Route::put('/pengaturan-pembayaran/qris', [PengaturanPembayaranController::class, 'upsertQris'])->name('pengaturan-pembayaran.qris.upsert');
+        Route::delete('/pengaturan-pembayaran/qris', [PengaturanPembayaranController::class, 'destroyQris'])->name('pengaturan-pembayaran.qris.destroy');
+        Route::post('/pengaturan-pembayaran/rekening', [RekeningBankController::class, 'store'])->name('pengaturan-pembayaran.rekening.store');
+        Route::put('/pengaturan-pembayaran/rekening/{rekeningBank}', [RekeningBankController::class, 'update'])->name('pengaturan-pembayaran.rekening.update');
+        Route::delete('/pengaturan-pembayaran/rekening/{rekeningBank}', [RekeningBankController::class, 'destroy'])->name('pengaturan-pembayaran.rekening.destroy');
     });
 
     Route::prefix('teknisi')->name('teknisi.')->middleware('role:teknisi')->group(function () {

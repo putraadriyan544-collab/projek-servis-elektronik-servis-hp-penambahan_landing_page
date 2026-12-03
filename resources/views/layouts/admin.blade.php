@@ -11,6 +11,7 @@
         ['label' => 'Stok Sparepart', 'icon' => 'inventory_2', 'route' => 'admin.stok-sparepart.index', 'active' => request()->routeIs('admin.stok-sparepart.*')],
         ['label' => 'Laporan', 'icon' => 'bar_chart', 'route' => 'admin.laporan.index', 'active' => request()->routeIs('admin.laporan.*')],
         ['label' => 'Pengaturan Persentase', 'icon' => 'percent', 'route' => 'admin.pengaturan.index', 'active' => request()->routeIs('admin.pengaturan.*')],
+        ['label' => 'Pengaturan Metode Pembayaran', 'icon' => 'payments', 'route' => 'admin.pengaturan-pembayaran.index', 'active' => request()->routeIs('admin.pengaturan-pembayaran.*')],
     ];
 @endphp
 
