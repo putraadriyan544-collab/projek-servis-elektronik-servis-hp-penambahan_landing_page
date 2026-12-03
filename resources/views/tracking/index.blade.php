@@ -154,7 +154,7 @@
                     <div class="relative w-full max-w-md">
                         <div class="bg-primary-soft p-3 blob-frame shadow-lg">
                             <img
-                                src="https://lh3.googleusercontent.com/aida/ALJJyrAlQ-FopuqyHZimP6zLb977tctkkFPAIIJO9_L178upTshlAJGTUCGcEXJdh7J_0MpVYgqkjiO4coCPg9c2zQyDtnWlSu2zfhnDhkLUZa4xg5R0sWDApSkm8TJ5-x2lNR4gJsIAO4etK7dhbNYk8KzqDINJ2pistPYDP-3WUuX0xtue29IXczDlcUdmV7C4bPajNvcvRWGKXLRCnWQ_rbNGcALnQWC05m-4IxzroJt5UykfsPGG"
+                                src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QWTh_tqVvsBL14SGGeQ19JMDd4pDKEwZ33rgdBVc8bHYFLUQQWLsWbRxKmgS9g_C4WyaqgdrXCo5ojCUOQO2AjEIVEBpSU2Z0ki72Woes0ue96IN0CtGKLna0JrIwOjXP4G2iPnQ=s1360-w1360-h1020-rw"
                                 alt="Teknisi HidayahService sedang melakukan perbaikan smartphone secara presisi"
                                 class="w-full aspect-square object-cover blob-frame"
                             >
@@ -438,7 +438,7 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
                     <div class="lg:col-span-7 bg-surface-card rounded-2xl overflow-hidden shadow-sm border border-outline-variant">
                         <img
-                            src="https://lh3.googleusercontent.com/aida/ALJJyrAdxpmAY2tfmRSKtNUsaJH8__NyMopeuvvUVkWsrU51C36eqTE0sv1M3VfR4zYajEkG9DXRrfCDTFe9iehB22l3pnK8qhAkpAInILkT6wq3IT-DtUZX-9nmkGmtKRhz1sYMWhM54O1OVLKqHruFo8dT1q-gSJiH1jpGcv7ojiAauUDzSE9NK95x_I8L1vWvZsFvCF9-5HKWUZ-dD2AdBeO3Ns5TJWIJPbyocRLuzXrZwK4S9mY9"
+                            src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RRByFGRy7e7gjHRQUoEYpnTDA_R2U-w4rGZ_-v4WO29njxcN3ODPBCv76M-hop1PpBho4KrNzuj7N8tZABpkJmD0aeJrz06AsnywDcJgNNPZUTem3-Osbr6SXEbsbcCPhDe_HGiX08xPJj=s1360-w1360-h1020-rw"
                             alt="Peta lokasi workshop HidayahService"
                             class="w-full h-full min-h-80 object-cover"
                         >
