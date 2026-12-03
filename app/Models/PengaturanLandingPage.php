@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
     'instagram_url',
+    'tiktok_url',
     'whatsapp_url',
     'nomor_telepon',
     'alamat_workshop',

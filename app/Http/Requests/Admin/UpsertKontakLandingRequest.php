@@ -18,6 +18,7 @@ class UpsertKontakLandingRequest extends FormRequest
     {
         return [
             'instagram_url' => ['required', 'url', 'max:255'],
+            'tiktok_url' => ['nullable', 'url', 'max:255'],
             'whatsapp_url' => ['required', 'url', 'max:255'],
             'nomor_telepon' => ['required', 'string', 'max:30'],
         ];

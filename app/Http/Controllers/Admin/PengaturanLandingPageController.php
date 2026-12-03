@@ -47,6 +47,7 @@ class PengaturanLandingPageController extends Controller
         return $this->upsertSection(
             [
                 'instagram_url' => null,
+                'tiktok_url' => null,
                 'whatsapp_url' => null,
                 'nomor_telepon' => null,
             ],

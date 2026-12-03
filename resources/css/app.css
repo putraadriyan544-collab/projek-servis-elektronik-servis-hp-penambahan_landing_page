@@ -13,13 +13,26 @@
 
     --color-primary: #0037B0;
     --color-on-primary: #FFFFFF;
+    --color-primary-deep: #002681;
+    --color-primary-soft: #DCE1FF;
+    --color-on-primary-soft: #001551;
     --color-primary-container: #1D4ED8;
     --color-on-primary-container: #FFFFFF;
 
     --color-secondary: #4D5B94;
     --color-on-secondary: #FFFFFF;
+    --color-secondary-dark: #04164D;
+    --color-on-secondary-dark: #FFFFFF;
     --color-secondary-container: #DCE1FF;
     --color-on-secondary-container: #1D2C63;
+
+    --color-tertiary: #7F2500;
+    --color-on-tertiary: #FFFFFF;
+    --color-tertiary-container: #FFDBD0;
+    --color-on-tertiary-container: #390C00;
+
+    --color-whatsapp: #006E2D;
+    --color-on-whatsapp: #FFFFFF;
 
     --color-success: #15803D;
     --color-on-success: #FFFFFF;
@@ -42,7 +55,10 @@
     --color-on-error-container: #93000A;
 
     --color-surface: #F8FAFC;
+    --color-surface-card: #FFFFFF;
+    --color-on-surface-card: #181B27;
     --color-surface-low: #F1F5F9;
+    --color-surface-variant: #EFF1F3;
     --color-surface-container: #E8EEF5;
     --color-on-surface: #1A1B23;
     --color-on-surface-variant: #434655;

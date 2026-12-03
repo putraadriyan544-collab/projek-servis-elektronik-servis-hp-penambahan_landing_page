@@ -128,7 +128,7 @@
 
     {{-- CRUD 2: Pengaturan Kontak --}}
     @php
-        $hasKontak = filled($landing?->instagram_url) || filled($landing?->whatsapp_url) || filled($landing?->nomor_telepon);
+        $hasKontak = filled($landing?->instagram_url) || filled($landing?->tiktok_url) || filled($landing?->whatsapp_url) || filled($landing?->nomor_telepon);
     @endphp
     <article class="rounded-xl bg-white border border-outline-variant p-6 flex flex-col gap-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -148,7 +148,7 @@
             @endif
         </div>
 
-        <form method="POST" action="{{ route('admin.pengaturan-landing.kontak.upsert') }}" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <form method="POST" action="{{ route('admin.pengaturan-landing.kontak.upsert') }}" class="grid grid-cols-1 md:grid-cols-2 gap-4">
             @csrf
             @method('PUT')
 
@@ -162,6 +162,19 @@
                     value="{{ old('instagram_url', $landing?->instagram_url) }}"
                     required
                     placeholder="https://instagram.com/hidayahservice"
+                    class="mt-1 block w-full rounded-lg border border-outline-variant bg-white px-3 py-2 text-sm"
+                >
+            </div>
+
+            <div>
+                <label for="tiktok_url" class="block text-xs font-semibold text-on-surface">Link TikTok</label>
+                <input
+                    id="tiktok_url"
+                    name="tiktok_url"
+                    type="url"
+                    maxlength="255"
+                    value="{{ old('tiktok_url', $landing?->tiktok_url) }}"
+                    placeholder="https://tiktok.com/@hidayahservice"
                     class="mt-1 block w-full rounded-lg border border-outline-variant bg-white px-3 py-2 text-sm"
                 >
             </div>
@@ -194,7 +207,7 @@
                 >
             </div>
 
-            <div class="md:col-span-3 flex justify-end">
+            <div class="md:col-span-2 flex justify-end">
                 <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-primary text-on-primary text-sm font-semibold hover:bg-primary-container">
                     <span class="material-symbols-outlined text-base" aria-hidden="true">save</span>
                     <span>Simpan Kontak</span>

@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\LandingFaq;
+use App\Models\Merk;
+use App\Models\PengaturanLandingPage;
 use App\Models\Servis;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -41,6 +44,13 @@ class TrackingController extends Controller
             'kodeService' => $kodeService,
             'searched' => $searched,
             'hasil' => $hasil,
+            'merks' => Merk::query()
+                ->where('is_active', true)
+                ->whereHas('platform', fn ($q) => $q->whereIn('nama', ['Android', 'iOS']))
+                ->orderBy('nama')
+                ->get(),
+            'faqs' => LandingFaq::query()->orderBy('id')->get(),
+            'landing' => PengaturanLandingPage::query()->first(),
         ]);
     }
 }

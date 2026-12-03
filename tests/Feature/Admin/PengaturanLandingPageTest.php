@@ -102,14 +102,16 @@ class PengaturanLandingPageTest extends TestCase
             ->from(route('admin.pengaturan-landing.index'))
             ->put(route('admin.pengaturan-landing.kontak.upsert'), [
                 'instagram_url' => 'bukan-url',
+                'tiktok_url' => 'bukan-url',
                 'whatsapp_url' => 'bukan-url',
                 'nomor_telepon' => '08123456789',
             ])
-            ->assertSessionHasErrors(['instagram_url', 'whatsapp_url']);
+            ->assertSessionHasErrors(['instagram_url', 'tiktok_url', 'whatsapp_url']);
 
         $this->actingAs($admin)
             ->put(route('admin.pengaturan-landing.kontak.upsert'), [
                 'instagram_url' => 'https://instagram.com/hidayahservice',
+                'tiktok_url' => 'https://tiktok.com/@hidayahservice',
                 'whatsapp_url' => 'https://wa.me/628123456789',
                 'nomor_telepon' => '08123456789',
             ])
@@ -117,6 +119,7 @@ class PengaturanLandingPageTest extends TestCase
 
         $landing = PengaturanLandingPage::firstOrFail();
         $this->assertSame('https://instagram.com/hidayahservice', $landing->instagram_url);
+        $this->assertSame('https://tiktok.com/@hidayahservice', $landing->tiktok_url);
         $this->assertSame('https://wa.me/628123456789', $landing->whatsapp_url);
         $this->assertSame('08123456789', $landing->nomor_telepon);
 
@@ -126,6 +129,7 @@ class PengaturanLandingPageTest extends TestCase
 
         $landing->refresh();
         $this->assertNull($landing->instagram_url);
+        $this->assertNull($landing->tiktok_url);
         $this->assertNull($landing->whatsapp_url);
         $this->assertNull($landing->nomor_telepon);
     }
